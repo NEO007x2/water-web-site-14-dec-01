@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Autonomous Farming Robot - An intelligent agricultural automation system with computer vision, autonomous navigation, and smart sensor technology.">
+  <title>Autonomous Farming Robot - Control Your Robot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="nav-brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 8V4H8"/>
+        <rect width="16" height="12" x="4" y="8" rx="2"/>
+        <path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+      </svg>
+      <span>Farming Robot</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-page="home">Home</a>
+      <a href="#why" class="nav-link scroll-link">Why</a>
+      <a href="#features" class="nav-link scroll-link">Features</a>
+      <a href="#technical" class="nav-link scroll-link">Technical</a>
+      <a href="#gallery" class="nav-link scroll-link">Gallery</a>
+      <a href="#how-it-works" class="nav-link scroll-link">How It Works</a>
+      <a href="#results" class="nav-link scroll-link">Results</a>
+      <a href="#" class="nav-link btn btn-primary btn-nav" data-page="control" style="display: none;">Control Panel</a>
+      <a href="#" class="nav-link btn btn-primary btn-nav" data-page="auth">Login</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn">â˜°</button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" class="nav-link active" data-page="home">Home</a>
+    <a href="#why" class="nav-link scroll-link">Why</a>
+    <a href="#features" class="nav-link scroll-link">Features</a>
+    <a href="#technical" class="nav-link scroll-link">Technical</a>
+    <a href="#gallery" class="nav-link scroll-link">Gallery</a>
+    <a href="#how-it-works" class="nav-link scroll-link">How It Works</a>
+    <a href="#results" class="nav-link scroll-link">Results</a>
+    <a href="#" class="nav-link btn btn-primary btn-nav" data-page="control" style="display: none;">Control Panel</a>
+    <a href="#" class="nav-link btn btn-primary btn-nav" data-page="auth">Login</a>
+  </div>
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <section id="page-home" class="page active">
+    
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-decoration hero-decoration-left"></div>
+      <div class="hero-decoration hero-decoration-right"></div>
+      <div class="hero-content animate-fade-in">
+        <div class="hero-icons animate-scale-in">
+          <div class="hero-icon-group">
+            <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/>
+              <path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+            </svg>
+            <svg class="hero-icon accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+              <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+              <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+            </svg>
+            <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+              <path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/>
+              <path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
+            </svg>
+          </div>
+        </div>
+        
+        <h1>Autonomous <span class="gradient-text">Farming Robot</span></h1>
+        
+        <p class="hero-description">
+          An intelligent agricultural automation system designed to revolutionize modern farming 
+          through computer vision, autonomous navigation, and smart sensor technology. 
+          Our study project demonstrates the future of sustainable agriculture.
+        </p>
+        
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary btn-lg pulse" data-page="auth">
+            Control Your Robot Now
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#features" class="btn btn-outline btn-lg scroll-link">View Features</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Section -->
+    <section id="why" class="section section-muted">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title">Why We Built This Robot</h2>
+          <p class="section-subtitle">Our farming robot addresses critical challenges in modern agriculture through intelligent automation</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card animate-on-scroll">
+            <div class="why-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+                <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+                <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+              </svg>
+            </div>
+            <div class="why-card-content">
+              <h3>Environmental Impact</h3>
+              <p>Reduce chemical usage and optimize resource consumption for sustainable farming practices.</p>
+            </div>
+          </div>
+          
+          <div class="why-card animate-on-scroll">
+            <div class="why-card-icon accent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+              </svg>
+            </div>
+            <div class="why-card-content">
+              <h3>Efficiency</h3>
+              <p>Automate repetitive tasks to increase productivity and reduce labor costs in agriculture.</p>
+            </div>
+          </div>
+          
+          <div class="why-card animate-on-scroll">
+            <div class="why-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="why-card-content">
+              <h3>Labor Shortage</h3>
+              <p>Address the growing shortage of agricultural workers with autonomous solutions.</p>
+            </div>
+          </div>
+          
+          <div class="why-card animate-on-scroll">
+            <div class="why-card-icon accent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                <path d="M9 18h6"/><path d="M10 22h4"/>
+              </svg>
+            </div>
+            <div class="why-card-content">
+              <h3>Innovation</h3>
+              <p>Apply cutting-edge robotics and AI technology to solve real-world farming challenges.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title">Key Features</h2>
+          <p class="section-subtitle">Advanced technology integrated into a robust agricultural platform</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                <circle cx="12" cy="13" r="3"/>
+              </svg>
+            </div>
+            <h3>Computer Vision</h3>
+            <p>AI-powered crop detection and health monitoring using advanced image recognition</p>
+          </div>
+          
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+              </svg>
+            </div>
+            <h3>Autonomous Navigation</h3>
+            <p>GPS-guided movement with obstacle detection for precise field coverage</p>
+          </div>
+          
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+                <path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/>
+                <path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
+              </svg>
+            </div>
+            <h3>Smart Sensors</h3>
+            <p>Real-time soil moisture, temperature, and nutrient level monitoring</p>
+          </div>
+          
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3>Solar Powered</h3>
+            <p>Sustainable energy system with 8-hour continuous operation capability</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Section -->
+    <section id="technical" class="section section-muted">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title">Technical Performance</h2>
+          <p class="section-subtitle">Data-driven insights into robot efficiency and capabilities</p>
+        </div>
+
+        <div class="tech-grid">
+          <div class="card animate-on-scroll">
+            <div class="card-header">
+              <h3>Task Accuracy & Time</h3>
+            </div>
+            <div class="card-content">
+              <div class="chart-bars">
+                <div class="chart-bar-item">
+                  <span class="chart-label">Weeding</span>
+                  <div class="chart-bar-bg">
+                    <div class="chart-bar-fill" style="width: 92%"></div>
+                  </div>
+                  <span class="chart-value">92%</span>
+                </div>
+                <div class="chart-bar-item">
+                  <span class="chart-label">Monitoring</span>
+                  <div class="chart-bar-bg">
+                    <div class="chart-bar-fill" style="width: 95%"></div>
+                  </div>
+                  <span class="chart-value">95%</span>
+                </div>
+                <div class="chart-bar-item">
+                  <span class="chart-label">Planting</span>
+                  <div class="chart-bar-bg">
+                    <div class="chart-bar-fill" style="width: 88%"></div>
+                  </div>
+                  <span class="chart-value">88%</span>
+                </div>
+                <div class="chart-bar-item">
+                  <span class="chart-label">Harvesting</span>
+                  <div class="chart-bar-bg">
+                    <div class="chart-bar-fill" style="width: 85%"></div>
+                  </div>
+                  <span class="chart-value">85%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card animate-on-scroll">
+            <div class="card-header">
+              <h3>Battery Performance</h3>
+            </div>
+            <div class="card-content">
+              <div class="battery-chart">
+                <div class="battery-line">
+                  <div class="battery-point" style="left: 0%; bottom: 100%"><span>100%</span></div>
+                  <div class="battery-point" style="left: 25%; bottom: 85%"><span>85%</span></div>
+                  <div class="battery-point" style="left: 50%; bottom: 68%"><span>68%</span></div>
+                  <div class="battery-point" style="left: 75%; bottom: 45%"><span>45%</span></div>
+                  <div class="battery-point" style="left: 100%; bottom: 20%"><span>20%</span></div>
+                </div>
+                <div class="battery-labels">
+                  <span>0h</span><span>2h</span><span>4h</span><span>6h</span><span>8h</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card specs-card animate-on-scroll">
+          <div class="card-header">
+            <h3>Technical Specifications</h3>
+          </div>
+          <div class="card-content">
+            <div class="specs-grid">
+              <div class="spec-item">
+                <h4>Dimensions</h4>
+                <p>120cm Ã— 80cm Ã— 60cm</p>
+              </div>
+              <div class="spec-item">
+                <h4>Weight</h4>
+                <p>45 kg</p>
+              </div>
+              <div class="spec-item">
+                <h4>Speed</h4>
+                <p>0.8 m/s average</p>
+              </div>
+              <div class="spec-item">
+                <h4>Battery</h4>
+                <p>24V 50Ah Li-ion</p>
+              </div>
+              <div class="spec-item">
+                <h4>Sensors</h4>
+                <p>RGB Camera, LIDAR, GPS</p>
+              </div>
+              <div class="spec-item">
+                <h4>Processor</h4>
+                <p>Raspberry Pi 4 + Coral TPU</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title">Project Gallery</h2>
+          <p class="section-subtitle">Visual documentation of our farming robot development and testing</p>
+        </div>
+
+        <div class="gallery-grid-section">
+          <div class="gallery-card animate-on-scroll">
+            <div class="gallery-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <div class="gallery-info">
+              <h3>Field Testing</h3>
+              <p>Robot navigating through crop rows during initial field trials</p>
+            </div>
+          </div>
+          
+          <div class="gallery-card animate-on-scroll">
+            <div class="gallery-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <div class="gallery-info">
+              <h3>Close-up View</h3>
+              <p>Detailed view of the sensor array and camera system</p>
+            </div>
+          </div>
+          
+          <div class="gallery-card animate-on-scroll">
+            <div class="gallery-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <div class="gallery-info">
+              <h3>Night Operation</h3>
+              <p>LED lighting system enabling 24/7 operation capability</p>
+            </div>
+          </div>
+          
+          <div class="gallery-card animate-on-scroll">
+            <div class="gallery-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <div class="gallery-info">
+              <h3>Control Interface</h3>
+              <p>Real-time monitoring dashboard and manual control system</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card note-card animate-on-scroll">
+          <p><strong>Note:</strong> Replace placeholder images with your actual robot photos to showcase your project</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section section-muted">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">The farming robot operates through a four-stage intelligent workflow</p>
+        </div>
+
+        <div class="steps-container">
+          <div class="step-card animate-on-scroll">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Field Mapping</h3>
+              <p>GPS system creates detailed field map and optimal navigation paths</p>
+            </div>
+          </div>
+          
+          <div class="step-card animate-on-scroll">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Crop Detection</h3>
+              <p>Computer vision identifies crops, weeds, and soil conditions in real-time</p>
+            </div>
+          </div>
+          
+          <div class="step-card animate-on-scroll">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Task Execution</h3>
+              <p>Robotic arms perform weeding, planting, or harvesting based on detected needs</p>
+            </div>
+          </div>
+          
+          <div class="step-card animate-on-scroll">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Data Collection</h3>
+              <p>Sensors gather soil, moisture, and plant health data for analysis</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="section">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <h2 class="section-title">Results & Impact</h2>
+          <p class="section-subtitle">Measurable improvements achieved through robotic farming automation</p>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card animate-on-scroll">
+            <div class="result-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>
+              </svg>
+            </div>
+            <div class="result-metric">35%</div>
+            <h3>Reduction in Chemical Use</h3>
+            <p>Precision targeting minimizes herbicide application</p>
+          </div>
+          
+          <div class="result-card animate-on-scroll">
+            <div class="result-icon accent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="result-metric">60%</div>
+            <h3>Time Savings</h3>
+            <p>Automated tasks free up labor for higher-value work</p>
+          </div>
+          
+          <div class="result-card animate-on-scroll">
+            <div class="result-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <div class="result-metric">28%</div>
+            <h3>Water Conservation</h3>
+            <p>Smart irrigation based on real-time soil data</p>
+          </div>
+          
+          <div class="result-card animate-on-scroll">
+            <div class="result-icon accent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+            </div>
+            <div class="result-metric">92%</div>
+            <h3>Task Accuracy</h3>
+            <p>Consistent performance across all operations</p>
+          </div>
+        </div>
+
+        <div class="card future-card animate-on-scroll">
+          <h3>Future Development</h3>
+          <p>Next phases include swarm intelligence for multi-robot coordination, 
+          advanced AI for crop disease prediction, and integration with farm management systems</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-icons">
+          <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/>
+            <path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+          </svg>
+          <svg class="footer-icon accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+            <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+            <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+          </svg>
+          <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+            <path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/>
+            <path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
+          </svg>
+        </div>
+        <h3>Farming Robot Project</h3>
+        <p class="footer-description">
+          An educational study project demonstrating the potential of agricultural automation 
+          to transform modern farming practices through intelligent robotics.
+        </p>
+        <div class="footer-meta">
+          <p><strong>Study Project:</strong> Developed for academic research purposes</p>
+          <p>Advancing sustainable agriculture through innovation and technology</p>
+        </div>
+        <p class="copyright">&copy; 2024 Farming Robot Project. All rights reserved.</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== CONTROL PANEL PAGE (NEW GAME-LIKE LAYOUT) ==================== -->
+  <section id="page-control" class="page">
+    <!-- Logout Menu - Shows in portrait/desktop -->
+    <div class="control-hamburger" id="controlHamburger">
+      <button class="control-menu-btn" id="controlMenuBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="control-dropdown" id="controlDropdown">
+        <button class="control-dropdown-item" data-page="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Home
+        </button>
+        <button class="control-dropdown-item" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+    
+    <!-- Control Panel Container -->
+    <div class="control-panel-container">
+      <!-- Header - Hidden in landscape mobile -->
+      <header class="control-header-bar">
+        <div class="control-header-left">
+          <div class="control-header-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/>
+              <path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Robot Control</h1>
+            <p>ESP32 Farming Robot</p>
+          </div>
+        </div>
+        <div class="connection-status" id="connectionStatus">
+          <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="1" x2="23" y1="1" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+            <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
+            <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/>
+          </svg>
+          <span>Offline</span>
+        </div>
+      </header>
+
+      <!-- Main Controls Grid - Game-like layout for landscape mobile -->
+      <main class="control-grid">
+        <!-- LEFT: WASD Drive Controls -->
+        <section class="control-section drive-section">
+          <div class="drive-controls">
+            <div class="drive-row">
+              <button class="drive-btn" data-direction="forward" id="btnForward">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 19V5M5 12l7-7 7 7"/>
+                </svg>
+                <span class="key-label">W</span>
+              </button>
+            </div>
+            <div class="drive-row">
+              <button class="drive-btn" data-direction="left" id="btnLeft">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span class="key-label">A</span>
+              </button>
+              <button class="drive-btn" data-direction="backward" id="btnBackward">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+                <span class="key-label">S</span>
+              </button>
+              <button class="drive-btn" data-direction="right" id="btnRight">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+                <span class="key-label">D</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CENTER: Camera View -->
+        <section class="control-section camera-section">
+          <div class="camera-header-mini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/>
+            </svg>
+            <span>Live Camera</span>
+            <div class="camera-indicator"></div>
+          </div>
+          <div class="camera-view">
+            <div class="camera-placeholder" id="cameraPlaceholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                <circle cx="12" cy="13" r="3"/>
+              </svg>
+              <p>Camera stream offline</p>
+              <span>ESP32 not connected</span>
+            </div>
+            <img id="cameraStream" class="camera-stream" style="display: none;" alt="Robot camera feed">
+            <div class="rec-indicator">
+              <div class="rec-dot"></div>
+              <span>REC</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: Function Buttons -->
+        <section class="control-section function-section">
+          <div class="function-controls">
+            <button class="function-btn" id="pumpBtn" data-active="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+              <span>Pump</span>
+            </button>
+            <button class="function-btn" id="armsBtn" data-active="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+              </svg>
+              <span>Arms</span>
+            </button>
+            <button class="function-btn capture" id="captureBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                <circle cx="12" cy="13" r="3"/>
+              </svg>
+              <span>Snap</span>
+            </button>
+            <button class="function-btn emergency" id="stopBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" x2="12" y1="2" y2="12"/>
+              </svg>
+              <span>Stop</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Photo Gallery - Only visible in portrait/desktop -->
+      <div class="gallery-section-control">
+        <div class="card gallery animate-slide-up">
+          <div class="card-header">
+            <h3>
+              <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                <circle cx="12" cy="13" r="3"/>
+              </svg>
+              Photo Gallery
+            </h3>
+            <p class="card-desc">Recent photos from ESP32 camera</p>
+          </div>
+          <div class="card-content">
+            <div class="gallery-grid" id="galleryGrid">
+              <p class="no-photos">No photos captured yet. Click "Snap" to take a photo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AUTH PAGE ==================== -->
+  <section id="page-auth" class="page">
+    <main class="auth-main">
+      <div class="auth-card animate-scale-in">
+        <div class="auth-header">
+          <svg class="auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/>
+            <path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+          </svg>
+          <h1>Welcome Back</h1>
+          <p>Sign in to control your robot</p>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div class="auth-tabs">
+          <button class="tab-btn active" id="loginTab">Login</button>
+          <button class="tab-btn" id="signupTab">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <div class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+          </div>
+          <a href="#" class="forgot-password-link" id="forgotPasswordLink">Forgot Password?</a>
+          <button type="button" class="btn btn-primary full-width" id="loginButton">Login</button>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="auth-form hidden" id="signupForm">
+          <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" placeholder="Create a password" required>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+          </div>
+          <button type="button" class="btn btn-primary full-width" id="signupButton">Sign Up</button>
+        </div>
+
+        <div class="auth-footer">
+          <a href="#" class="back-link" data-page="home">â† Back to Home</a>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span class="toast-title" id="toastTitle"></span>
+    <span class="toast-message" id="toastMessage"></span>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal" id="forgotPasswordModal">
+    <div class="modal-content animate-scale-in">
+      <div class="modal-header">
+        <h2>Reset Password</h2>
+        <button class="modal-close" id="closeForgotModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">Enter your email and new password to reset your account</p>
+        <div class="form-group">
+          <label for="resetEmail">Email</label>
+          <input type="email" id="resetEmail" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" placeholder="Enter new password (min 6 characters)" required>
+        </div>
+        <div class="form-group">
+          <label for="confirmNewPassword">Confirm New Password</label>
+          <input type="password" id="confirmNewPassword" placeholder="Confirm new password" required>
+        </div>
+        <button type="button" class="btn btn-primary full-width" id="resetPasswordButton">Reset Password</button>
+        <p class="modal-note">Note: In a real application, a verification email would be sent to confirm your identity.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
